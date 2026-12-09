@@ -1,0 +1,222 @@
+[
+  {
+    "part": 1,
+    "chunk": 1,
+    "words": 77,
+    "audio_start_in_chunk": 0.0,
+    "cut_at": 28.018,
+    "duration_s": 28.02,
+    "text_file": "parts_text/part01.txt",
+    "audio_file": "parts_audio/part01.wav",
+    "first_words": "YouTube just changed its algorithm, and"
+  },
+  {
+    "part": 2,
+    "chunk": 1,
+    "words": 73,
+    "audio_start_in_chunk": 28.018,
+    "cut_at": null,
+    "duration_s": 26.15,
+    "text_file": "parts_text/part02.txt",
+    "audio_file": "parts_audio/part02.wav",
+    "first_words": "YouTube wants viewers to see something"
+  },
+  {
+    "part": 3,
+    "chunk": 2,
+    "words": 82,
+    "audio_start_in_chunk": 0.0,
+    "cut_at": 27.057,
+    "duration_s": 27.06,
+    "text_file": "parts_text/part03.txt",
+    "audio_file": "parts_audio/part03.wav",
+    "first_words": "So what actually changed?"
+  },
+  {
+    "part": 4,
+    "chunk": 2,
+    "words": 79,
+    "audio_start_in_chunk": 27.057,
+    "cut_at": null,
+    "duration_s": 26.15,
+    "text_file": "parts_text/part04.txt",
+    "audio_file": "parts_audio/part04.wav",
+    "first_words": "YouTube has said this plainly."
+  },
+  {
+    "part": 5,
+    "chunk": 3,
+    "words": 89,
+    "audio_start_in_chunk": 0.0,
+    "cut_at": 30.393,
+    "duration_s": 30.39,
+    "text_file": "parts_text/part05.txt",
+    "audio_file": "parts_audio/part05.wav",
+    "first_words": "If your whole channel was built"
+  },
+  {
+    "part": 6,
+    "chunk": 3,
+    "words": 96,
+    "audio_start_in_chunk": 30.393,
+    "cut_at": null,
+    "duration_s": 33.79,
+    "text_file": "parts_text/part06.txt",
+    "audio_file": "parts_audio/part06.wav",
+    "first_words": "A creator who explains an idea"
+  },
+  {
+    "part": 7,
+    "chunk": 4,
+    "words": 95,
+    "audio_start_in_chunk": 0.0,
+    "cut_at": 31.208,
+    "duration_s": 31.21,
+    "text_file": "parts_text/part07.txt",
+    "audio_file": "parts_audio/part07.wav",
+    "first_words": "The second is the compilation channel."
+  },
+  {
+    "part": 8,
+    "chunk": 4,
+    "words": 92,
+    "audio_start_in_chunk": 31.208,
+    "cut_at": null,
+    "duration_s": 29.64,
+    "text_file": "parts_text/part08.txt",
+    "audio_file": "parts_audio/part08.wav",
+    "first_words": "If you remove your voice and"
+  },
+  {
+    "part": 9,
+    "chunk": 5,
+    "words": 89,
+    "audio_start_in_chunk": 0.0,
+    "cut_at": 34.778,
+    "duration_s": 34.78,
+    "text_file": "parts_text/part09.txt",
+    "audio_file": "parts_audio/part09.wav",
+    "first_words": "Two people can talk about the"
+  },
+  {
+    "part": 10,
+    "chunk": 5,
+    "words": 89,
+    "audio_start_in_chunk": 34.778,
+    "cut_at": null,
+    "duration_s": 34.55,
+    "text_file": "parts_text/part10.txt",
+    "audio_file": "parts_audio/part10.wav",
+    "first_words": "Fourth, your examples."
+  },
+  {
+    "part": 11,
+    "chunk": 6,
+    "words": 84,
+    "audio_start_in_chunk": 0.0,
+    "cut_at": 28.184,
+    "duration_s": 28.18,
+    "text_file": "parts_text/part11.txt",
+    "audio_file": "parts_audio/part11.wav",
+    "first_words": "Stop posting a clip with a"
+  },
+  {
+    "part": 12,
+    "chunk": 6,
+    "words": 90,
+    "audio_start_in_chunk": 28.184,
+    "cut_at": null,
+    "duration_s": 30.95,
+    "text_file": "parts_text/part12.txt",
+    "audio_file": "parts_audio/part12.wav",
+    "first_words": "Stop using the same title and"
+  },
+  {
+    "part": 13,
+    "chunk": 7,
+    "words": 85,
+    "audio_start_in_chunk": 0.0,
+    "cut_at": 29.229,
+    "duration_s": 29.23,
+    "text_file": "parts_text/part13.txt",
+    "audio_file": "parts_audio/part13.wav",
+    "first_words": "You will just slowly stop being"
+  },
+  {
+    "part": 14,
+    "chunk": 7,
+    "words": 96,
+    "audio_start_in_chunk": 29.229,
+    "cut_at": null,
+    "duration_s": 33.02,
+    "text_file": "parts_text/part14.txt",
+    "audio_file": "parts_audio/part14.wav",
+    "first_words": "Write the answer down as if"
+  },
+  {
+    "part": 15,
+    "chunk": 8,
+    "words": 83,
+    "audio_start_in_chunk": 0.0,
+    "cut_at": 26.691,
+    "duration_s": 26.69,
+    "text_file": "parts_text/part15.txt",
+    "audio_file": "parts_audio/part15.wav",
+    "first_words": "Step five, cut anything that does"
+  },
+  {
+    "part": 16,
+    "chunk": 8,
+    "words": 92,
+    "audio_start_in_chunk": 26.691,
+    "cut_at": null,
+    "duration_s": 29.6,
+    "text_file": "parts_text/part16.txt",
+    "audio_file": "parts_audio/part16.wav",
+    "first_words": "It is slower than clipping, but"
+  },
+  {
+    "part": 17,
+    "chunk": 9,
+    "words": 83,
+    "audio_start_in_chunk": 0.0,
+    "cut_at": 28.811,
+    "duration_s": 28.81,
+    "text_file": "parts_text/part17.txt",
+    "audio_file": "parts_audio/part17.wav",
+    "first_words": "Changing the music, cropping the video,"
+  },
+  {
+    "part": 18,
+    "chunk": 9,
+    "words": 83,
+    "audio_start_in_chunk": 28.811,
+    "cut_at": null,
+    "duration_s": 32.24,
+    "text_file": "parts_text/part18.txt",
+    "audio_file": "parts_audio/part18.wav",
+    "first_words": "An original explainer can be recommended"
+  },
+  {
+    "part": 19,
+    "chunk": 10,
+    "words": 67,
+    "audio_start_in_chunk": 0.0,
+    "cut_at": 23.706,
+    "duration_s": 23.71,
+    "text_file": "parts_text/part19.txt",
+    "audio_file": "parts_audio/part19.wav",
+    "first_words": "If you make something new, something"
+  },
+  {
+    "part": 20,
+    "chunk": 10,
+    "words": 83,
+    "audio_start_in_chunk": 23.706,
+    "cut_at": null,
+    "duration_s": 28.3,
+    "text_file": "parts_text/part20.txt",
+    "audio_file": "parts_audio/part20.wav",
+    "first_words": "You do not need a studio,"
+  }
+]
