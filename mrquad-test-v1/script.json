@@ -1,0 +1,1159 @@
+{
+ "title": "The Bank That Came By Mail",
+ "format": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 24
+ },
+ "words": 201,
+ "wps": 3.7,
+ "duration_s": 54.92,
+ "narration": "He mailed a bank to himself, one brick at a time. The whole town laughed. You see, in 1916, a businessman in Utah needed a new bank, and the bricks he wanted were made in Salt Lake City, only one hundred and fifty miles away. But no road ran straight there. Freight wagons charged fifteen cents a brick, four times the price of the brick itself. So he did the math, and he did something nobody had ever done. He wrapped each brick in paper, packed them into crates, and mailed them. Forty tons of bricks, by parcel post. The crates rode the train to Colorado, a narrow-gauge rail back into Utah, then wagons and a ferry for the last leg home. The postmaster worked day and night. Crates piled up on the platform, two tons a day, and the little post office burst at the seams. Every morning, more bricks. Every evening, the same question: how much mail can one town take? Washington heard, and made a new rule: no more than two hundred pounds a day. Too late. By November, the bricks were a bank. And it still stands today, on Main Street, as the Parcel Post Bank. Mailed.",
+ "word_timings": [
+  {
+   "w": "He",
+   "s": 0.0,
+   "e": 0.27
+  },
+  {
+   "w": "mailed",
+   "s": 0.27,
+   "e": 0.541
+  },
+  {
+   "w": "a",
+   "s": 0.541,
+   "e": 0.811
+  },
+  {
+   "w": "bank",
+   "s": 0.811,
+   "e": 1.081
+  },
+  {
+   "w": "to",
+   "s": 1.081,
+   "e": 1.351
+  },
+  {
+   "w": "himself,",
+   "s": 1.351,
+   "e": 1.622
+  },
+  {
+   "w": "one",
+   "s": 1.622,
+   "e": 1.892
+  },
+  {
+   "w": "brick",
+   "s": 1.892,
+   "e": 2.162
+  },
+  {
+   "w": "at",
+   "s": 2.162,
+   "e": 2.432
+  },
+  {
+   "w": "a",
+   "s": 2.432,
+   "e": 2.703
+  },
+  {
+   "w": "time.",
+   "s": 2.703,
+   "e": 2.973
+  },
+  {
+   "w": "The",
+   "s": 2.973,
+   "e": 3.243
+  },
+  {
+   "w": "whole",
+   "s": 3.243,
+   "e": 3.514
+  },
+  {
+   "w": "town",
+   "s": 3.514,
+   "e": 3.784
+  },
+  {
+   "w": "laughed.",
+   "s": 3.784,
+   "e": 4.054
+  },
+  {
+   "w": "You",
+   "s": 4.054,
+   "e": 4.324
+  },
+  {
+   "w": "see,",
+   "s": 4.324,
+   "e": 4.595
+  },
+  {
+   "w": "in",
+   "s": 4.595,
+   "e": 4.865
+  },
+  {
+   "w": "1916,",
+   "s": 4.865,
+   "e": 5.135
+  },
+  {
+   "w": "a",
+   "s": 5.135,
+   "e": 5.405
+  },
+  {
+   "w": "businessman",
+   "s": 5.405,
+   "e": 5.676
+  },
+  {
+   "w": "in",
+   "s": 5.676,
+   "e": 5.946
+  },
+  {
+   "w": "Utah",
+   "s": 5.946,
+   "e": 6.216
+  },
+  {
+   "w": "needed",
+   "s": 6.216,
+   "e": 6.486
+  },
+  {
+   "w": "a",
+   "s": 6.486,
+   "e": 6.757
+  },
+  {
+   "w": "new",
+   "s": 6.757,
+   "e": 7.027
+  },
+  {
+   "w": "bank,",
+   "s": 7.027,
+   "e": 7.297
+  },
+  {
+   "w": "and",
+   "s": 7.297,
+   "e": 7.568
+  },
+  {
+   "w": "the",
+   "s": 7.568,
+   "e": 7.838
+  },
+  {
+   "w": "bricks",
+   "s": 7.838,
+   "e": 8.108
+  },
+  {
+   "w": "he",
+   "s": 8.108,
+   "e": 8.378
+  },
+  {
+   "w": "wanted",
+   "s": 8.378,
+   "e": 8.649
+  },
+  {
+   "w": "were",
+   "s": 8.649,
+   "e": 8.919
+  },
+  {
+   "w": "made",
+   "s": 8.919,
+   "e": 9.189
+  },
+  {
+   "w": "in",
+   "s": 9.189,
+   "e": 9.459
+  },
+  {
+   "w": "Salt",
+   "s": 9.459,
+   "e": 9.73
+  },
+  {
+   "w": "Lake",
+   "s": 9.73,
+   "e": 10.0
+  },
+  {
+   "w": "City,",
+   "s": 10.0,
+   "e": 10.27
+  },
+  {
+   "w": "only",
+   "s": 10.27,
+   "e": 10.541
+  },
+  {
+   "w": "one",
+   "s": 10.541,
+   "e": 10.811
+  },
+  {
+   "w": "hundred",
+   "s": 10.811,
+   "e": 11.081
+  },
+  {
+   "w": "and",
+   "s": 11.081,
+   "e": 11.351
+  },
+  {
+   "w": "fifty",
+   "s": 11.351,
+   "e": 11.622
+  },
+  {
+   "w": "miles",
+   "s": 11.622,
+   "e": 11.892
+  },
+  {
+   "w": "away.",
+   "s": 11.892,
+   "e": 12.162
+  },
+  {
+   "w": "But",
+   "s": 12.162,
+   "e": 12.432
+  },
+  {
+   "w": "no",
+   "s": 12.432,
+   "e": 12.703
+  },
+  {
+   "w": "road",
+   "s": 12.703,
+   "e": 12.973
+  },
+  {
+   "w": "ran",
+   "s": 12.973,
+   "e": 13.243
+  },
+  {
+   "w": "straight",
+   "s": 13.243,
+   "e": 13.514
+  },
+  {
+   "w": "there.",
+   "s": 13.514,
+   "e": 13.784
+  },
+  {
+   "w": "Freight",
+   "s": 13.784,
+   "e": 14.054
+  },
+  {
+   "w": "wagons",
+   "s": 14.054,
+   "e": 14.324
+  },
+  {
+   "w": "charged",
+   "s": 14.324,
+   "e": 14.595
+  },
+  {
+   "w": "fifteen",
+   "s": 14.595,
+   "e": 14.865
+  },
+  {
+   "w": "cents",
+   "s": 14.865,
+   "e": 15.135
+  },
+  {
+   "w": "a",
+   "s": 15.135,
+   "e": 15.405
+  },
+  {
+   "w": "brick,",
+   "s": 15.405,
+   "e": 15.676
+  },
+  {
+   "w": "four",
+   "s": 15.676,
+   "e": 15.946
+  },
+  {
+   "w": "times",
+   "s": 15.946,
+   "e": 16.216
+  },
+  {
+   "w": "the",
+   "s": 16.216,
+   "e": 16.486
+  },
+  {
+   "w": "price",
+   "s": 16.486,
+   "e": 16.757
+  },
+  {
+   "w": "of",
+   "s": 16.757,
+   "e": 17.027
+  },
+  {
+   "w": "the",
+   "s": 17.027,
+   "e": 17.297
+  },
+  {
+   "w": "brick",
+   "s": 17.297,
+   "e": 17.568
+  },
+  {
+   "w": "itself.",
+   "s": 17.568,
+   "e": 17.838
+  },
+  {
+   "w": "So",
+   "s": 17.838,
+   "e": 18.108
+  },
+  {
+   "w": "he",
+   "s": 18.108,
+   "e": 18.378
+  },
+  {
+   "w": "did",
+   "s": 18.378,
+   "e": 18.649
+  },
+  {
+   "w": "the",
+   "s": 18.649,
+   "e": 18.919
+  },
+  {
+   "w": "math,",
+   "s": 18.919,
+   "e": 19.189
+  },
+  {
+   "w": "and",
+   "s": 19.189,
+   "e": 19.459
+  },
+  {
+   "w": "he",
+   "s": 19.459,
+   "e": 19.73
+  },
+  {
+   "w": "did",
+   "s": 19.73,
+   "e": 20.0
+  },
+  {
+   "w": "something",
+   "s": 20.0,
+   "e": 20.27
+  },
+  {
+   "w": "nobody",
+   "s": 20.27,
+   "e": 20.541
+  },
+  {
+   "w": "had",
+   "s": 20.541,
+   "e": 20.811
+  },
+  {
+   "w": "ever",
+   "s": 20.811,
+   "e": 21.081
+  },
+  {
+   "w": "done.",
+   "s": 21.081,
+   "e": 21.351
+  },
+  {
+   "w": "He",
+   "s": 21.351,
+   "e": 21.622
+  },
+  {
+   "w": "wrapped",
+   "s": 21.622,
+   "e": 21.892
+  },
+  {
+   "w": "each",
+   "s": 21.892,
+   "e": 22.162
+  },
+  {
+   "w": "brick",
+   "s": 22.162,
+   "e": 22.432
+  },
+  {
+   "w": "in",
+   "s": 22.432,
+   "e": 22.703
+  },
+  {
+   "w": "paper,",
+   "s": 22.703,
+   "e": 22.973
+  },
+  {
+   "w": "packed",
+   "s": 22.973,
+   "e": 23.243
+  },
+  {
+   "w": "them",
+   "s": 23.243,
+   "e": 23.514
+  },
+  {
+   "w": "into",
+   "s": 23.514,
+   "e": 23.784
+  },
+  {
+   "w": "crates,",
+   "s": 23.784,
+   "e": 24.054
+  },
+  {
+   "w": "and",
+   "s": 24.054,
+   "e": 24.324
+  },
+  {
+   "w": "mailed",
+   "s": 24.324,
+   "e": 24.595
+  },
+  {
+   "w": "them.",
+   "s": 24.595,
+   "e": 24.865
+  },
+  {
+   "w": "Forty",
+   "s": 24.865,
+   "e": 25.135
+  },
+  {
+   "w": "tons",
+   "s": 25.135,
+   "e": 25.405
+  },
+  {
+   "w": "of",
+   "s": 25.405,
+   "e": 25.676
+  },
+  {
+   "w": "bricks,",
+   "s": 25.676,
+   "e": 25.946
+  },
+  {
+   "w": "by",
+   "s": 25.946,
+   "e": 26.216
+  },
+  {
+   "w": "parcel",
+   "s": 26.216,
+   "e": 26.486
+  },
+  {
+   "w": "post.",
+   "s": 26.486,
+   "e": 26.757
+  },
+  {
+   "w": "The",
+   "s": 26.757,
+   "e": 27.027
+  },
+  {
+   "w": "crates",
+   "s": 27.027,
+   "e": 27.297
+  },
+  {
+   "w": "rode",
+   "s": 27.297,
+   "e": 27.568
+  },
+  {
+   "w": "the",
+   "s": 27.568,
+   "e": 27.838
+  },
+  {
+   "w": "train",
+   "s": 27.838,
+   "e": 28.108
+  },
+  {
+   "w": "to",
+   "s": 28.108,
+   "e": 28.378
+  },
+  {
+   "w": "Colorado,",
+   "s": 28.378,
+   "e": 28.649
+  },
+  {
+   "w": "a",
+   "s": 28.649,
+   "e": 28.919
+  },
+  {
+   "w": "narrow-gauge",
+   "s": 28.919,
+   "e": 29.189
+  },
+  {
+   "w": "rail",
+   "s": 29.189,
+   "e": 29.459
+  },
+  {
+   "w": "back",
+   "s": 29.459,
+   "e": 29.73
+  },
+  {
+   "w": "into",
+   "s": 29.73,
+   "e": 30.0
+  },
+  {
+   "w": "Utah,",
+   "s": 30.0,
+   "e": 30.27
+  },
+  {
+   "w": "then",
+   "s": 30.27,
+   "e": 30.541
+  },
+  {
+   "w": "wagons",
+   "s": 30.541,
+   "e": 30.811
+  },
+  {
+   "w": "and",
+   "s": 30.811,
+   "e": 31.081
+  },
+  {
+   "w": "a",
+   "s": 31.081,
+   "e": 31.351
+  },
+  {
+   "w": "ferry",
+   "s": 31.351,
+   "e": 31.622
+  },
+  {
+   "w": "for",
+   "s": 31.622,
+   "e": 31.892
+  },
+  {
+   "w": "the",
+   "s": 31.892,
+   "e": 32.162
+  },
+  {
+   "w": "last",
+   "s": 32.162,
+   "e": 32.432
+  },
+  {
+   "w": "leg",
+   "s": 32.432,
+   "e": 32.703
+  },
+  {
+   "w": "home.",
+   "s": 32.703,
+   "e": 32.973
+  },
+  {
+   "w": "The",
+   "s": 32.973,
+   "e": 33.243
+  },
+  {
+   "w": "postmaster",
+   "s": 33.243,
+   "e": 33.514
+  },
+  {
+   "w": "worked",
+   "s": 33.514,
+   "e": 33.784
+  },
+  {
+   "w": "day",
+   "s": 33.784,
+   "e": 34.054
+  },
+  {
+   "w": "and",
+   "s": 34.054,
+   "e": 34.324
+  },
+  {
+   "w": "night.",
+   "s": 34.324,
+   "e": 34.595
+  },
+  {
+   "w": "Crates",
+   "s": 34.595,
+   "e": 34.865
+  },
+  {
+   "w": "piled",
+   "s": 34.865,
+   "e": 35.135
+  },
+  {
+   "w": "up",
+   "s": 35.135,
+   "e": 35.405
+  },
+  {
+   "w": "on",
+   "s": 35.405,
+   "e": 35.676
+  },
+  {
+   "w": "the",
+   "s": 35.676,
+   "e": 35.946
+  },
+  {
+   "w": "platform,",
+   "s": 35.946,
+   "e": 36.216
+  },
+  {
+   "w": "two",
+   "s": 36.216,
+   "e": 36.486
+  },
+  {
+   "w": "tons",
+   "s": 36.486,
+   "e": 36.757
+  },
+  {
+   "w": "a",
+   "s": 36.757,
+   "e": 37.027
+  },
+  {
+   "w": "day,",
+   "s": 37.027,
+   "e": 37.297
+  },
+  {
+   "w": "and",
+   "s": 37.297,
+   "e": 37.568
+  },
+  {
+   "w": "the",
+   "s": 37.568,
+   "e": 37.838
+  },
+  {
+   "w": "little",
+   "s": 37.838,
+   "e": 38.108
+  },
+  {
+   "w": "post",
+   "s": 38.108,
+   "e": 38.378
+  },
+  {
+   "w": "office",
+   "s": 38.378,
+   "e": 38.649
+  },
+  {
+   "w": "burst",
+   "s": 38.649,
+   "e": 38.919
+  },
+  {
+   "w": "at",
+   "s": 38.919,
+   "e": 39.189
+  },
+  {
+   "w": "the",
+   "s": 39.189,
+   "e": 39.459
+  },
+  {
+   "w": "seams.",
+   "s": 39.459,
+   "e": 39.73
+  },
+  {
+   "w": "Every",
+   "s": 39.73,
+   "e": 40.0
+  },
+  {
+   "w": "morning,",
+   "s": 40.0,
+   "e": 40.27
+  },
+  {
+   "w": "more",
+   "s": 40.27,
+   "e": 40.541
+  },
+  {
+   "w": "bricks.",
+   "s": 40.541,
+   "e": 40.811
+  },
+  {
+   "w": "Every",
+   "s": 40.811,
+   "e": 41.081
+  },
+  {
+   "w": "evening,",
+   "s": 41.081,
+   "e": 41.351
+  },
+  {
+   "w": "the",
+   "s": 41.351,
+   "e": 41.622
+  },
+  {
+   "w": "same",
+   "s": 41.622,
+   "e": 41.892
+  },
+  {
+   "w": "question:",
+   "s": 41.892,
+   "e": 42.162
+  },
+  {
+   "w": "how",
+   "s": 42.162,
+   "e": 42.432
+  },
+  {
+   "w": "much",
+   "s": 42.432,
+   "e": 42.703
+  },
+  {
+   "w": "mail",
+   "s": 42.703,
+   "e": 42.973
+  },
+  {
+   "w": "can",
+   "s": 42.973,
+   "e": 43.243
+  },
+  {
+   "w": "one",
+   "s": 43.243,
+   "e": 43.514
+  },
+  {
+   "w": "town",
+   "s": 43.514,
+   "e": 43.784
+  },
+  {
+   "w": "take?",
+   "s": 43.784,
+   "e": 44.054
+  },
+  {
+   "w": "Washington",
+   "s": 44.054,
+   "e": 44.324
+  },
+  {
+   "w": "heard,",
+   "s": 44.324,
+   "e": 44.595
+  },
+  {
+   "w": "and",
+   "s": 44.595,
+   "e": 44.865
+  },
+  {
+   "w": "made",
+   "s": 44.865,
+   "e": 45.135
+  },
+  {
+   "w": "a",
+   "s": 45.135,
+   "e": 45.405
+  },
+  {
+   "w": "new",
+   "s": 45.405,
+   "e": 45.676
+  },
+  {
+   "w": "rule:",
+   "s": 45.676,
+   "e": 45.946
+  },
+  {
+   "w": "no",
+   "s": 45.946,
+   "e": 46.216
+  },
+  {
+   "w": "more",
+   "s": 46.216,
+   "e": 46.486
+  },
+  {
+   "w": "than",
+   "s": 46.486,
+   "e": 46.757
+  },
+  {
+   "w": "two",
+   "s": 46.757,
+   "e": 47.027
+  },
+  {
+   "w": "hundred",
+   "s": 47.027,
+   "e": 47.297
+  },
+  {
+   "w": "pounds",
+   "s": 47.297,
+   "e": 47.568
+  },
+  {
+   "w": "a",
+   "s": 47.568,
+   "e": 47.838
+  },
+  {
+   "w": "day.",
+   "s": 47.838,
+   "e": 48.108
+  },
+  {
+   "w": "Too",
+   "s": 48.108,
+   "e": 48.378
+  },
+  {
+   "w": "late.",
+   "s": 48.378,
+   "e": 48.649
+  },
+  {
+   "w": "By",
+   "s": 48.649,
+   "e": 48.919
+  },
+  {
+   "w": "November,",
+   "s": 48.919,
+   "e": 49.189
+  },
+  {
+   "w": "the",
+   "s": 49.189,
+   "e": 49.459
+  },
+  {
+   "w": "bricks",
+   "s": 49.459,
+   "e": 49.73
+  },
+  {
+   "w": "were",
+   "s": 49.73,
+   "e": 50.0
+  },
+  {
+   "w": "a",
+   "s": 50.0,
+   "e": 50.27
+  },
+  {
+   "w": "bank.",
+   "s": 50.27,
+   "e": 50.541
+  },
+  {
+   "w": "And",
+   "s": 50.541,
+   "e": 50.811
+  },
+  {
+   "w": "it",
+   "s": 50.811,
+   "e": 51.081
+  },
+  {
+   "w": "still",
+   "s": 51.081,
+   "e": 51.351
+  },
+  {
+   "w": "stands",
+   "s": 51.351,
+   "e": 51.622
+  },
+  {
+   "w": "today,",
+   "s": 51.622,
+   "e": 51.892
+  },
+  {
+   "w": "on",
+   "s": 51.892,
+   "e": 52.162
+  },
+  {
+   "w": "Main",
+   "s": 52.162,
+   "e": 52.432
+  },
+  {
+   "w": "Street,",
+   "s": 52.432,
+   "e": 52.703
+  },
+  {
+   "w": "as",
+   "s": 52.703,
+   "e": 52.973
+  },
+  {
+   "w": "the",
+   "s": 52.973,
+   "e": 53.243
+  },
+  {
+   "w": "Parcel",
+   "s": 53.243,
+   "e": 53.514
+  },
+  {
+   "w": "Post",
+   "s": 53.514,
+   "e": 53.784
+  },
+  {
+   "w": "Bank.",
+   "s": 53.784,
+   "e": 54.054
+  },
+  {
+   "w": "Mailed.",
+   "s": 54.054,
+   "e": 54.324
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "s": 0.0,
+   "e": 3.92,
+   "size": "WS",
+   "scene": "post_office_day",
+   "camera": "push 1.00->1.08, land on he + brick",
+   "beat": "hook: he holds a brick up at the post office"
+  },
+  {
+   "id": 2,
+   "s": 3.92,
+   "e": 7.85,
+   "size": "MS",
+   "scene": "town_laugh",
+   "camera": "drift 0.05 fw/s, hold on laughing townsfolk",
+   "beat": "doubt / mockery"
+  },
+  {
+   "id": 3,
+   "s": 7.85,
+   "e": 11.77,
+   "size": "MCU",
+   "scene": "map_sign",
+   "camera": "push 1.00->1.07, land on sign SALT LAKE CITY 150 MILES",
+   "beat": "You see, stakes: 1916, bricks 150 miles away"
+  },
+  {
+   "id": 4,
+   "s": 11.77,
+   "e": 15.69,
+   "size": "INSERT",
+   "scene": "freight_sign",
+   "camera": "locked, slow drift, sign FREIGHT 15c A BRICK",
+   "beat": "freight costs four times the brick"
+  },
+  {
+   "id": 5,
+   "s": 15.69,
+   "e": 19.61,
+   "size": "MS",
+   "scene": "desk_math",
+   "camera": "push 1.00->1.06, land on he doing the math",
+   "beat": "he does the math"
+  },
+  {
+   "id": 6,
+   "s": 19.61,
+   "e": 23.54,
+   "size": "INSERT",
+   "scene": "wrap_crate",
+   "camera": "drift down 0.05 fw/s, hands wrap brick, crate",
+   "beat": "wrap each brick, pack into crates, mail them"
+  },
+  {
+   "id": 7,
+   "s": 23.54,
+   "e": 27.46,
+   "size": "WS",
+   "scene": "train_day",
+   "camera": "pull 1.08->1.00, reveal train + crates",
+   "beat": "forty tons by parcel post, train to Colorado"
+  },
+  {
+   "id": 8,
+   "s": 27.46,
+   "e": 31.38,
+   "size": "WS",
+   "scene": "narrow_gauge",
+   "camera": "drift 0.06 fw/s, mountains, narrow-gauge rail",
+   "beat": "narrow-gauge rail back into Utah"
+  },
+  {
+   "id": 9,
+   "s": 31.38,
+   "e": 35.31,
+   "size": "WS",
+   "scene": "wagon_ferry_sunset",
+   "camera": "push 1.00->1.07, sunset light, wagon + ferry",
+   "beat": "wagons and a ferry for the last leg"
+  },
+  {
+   "id": 10,
+   "s": 35.31,
+   "e": 39.23,
+   "size": "MS",
+   "scene": "postmaster_night",
+   "camera": "locked, lamp light, postmaster buried in crates",
+   "beat": "postmaster worked day and night, crates pile up"
+  },
+  {
+   "id": 11,
+   "s": 39.23,
+   "e": 43.15,
+   "size": "INSERT",
+   "scene": "telegram",
+   "camera": "push 1.00->1.10, land on telegram 200 POUNDS A DAY",
+   "beat": "Washington: new rule, 200 pounds a day"
+  },
+  {
+   "id": 12,
+   "s": 43.15,
+   "e": 47.07,
+   "size": "WS",
+   "scene": "timelapse_bank",
+   "camera": "LOCKED, light day->sunset, brick pile becomes bank",
+   "beat": "too late, by November the bricks were a bank"
+  },
+  {
+   "id": 13,
+   "s": 47.07,
+   "e": 51.0,
+   "size": "WS",
+   "scene": "bank_night",
+   "camera": "pull 1.07->1.00, night, finished bank, lit windows",
+   "beat": "it still stands today on Main Street"
+  },
+  {
+   "id": 14,
+   "s": 51.0,
+   "e": 54.92,
+   "size": "CU",
+   "scene": "bank_sign",
+   "camera": "push 1.00->1.06, land on sign PARCEL POST BANK, hold 0.6s",
+   "beat": "payoff, last word: Mailed."
+  }
+ ],
+ "kit_checks_applied": [
+  "hook ~12 words in first 3s",
+  "You see pivot after hook, second before reveal",
+  "framing change every ~3.9s, longest 3.9s (target median 2.1s, max 6s)",
+  "light arc: day -> sunset -> night -> day, act 3 night",
+  "one calm music bed, no VO in this test (picture/camera/caption pass)",
+  "captions 1-2 words at 70% height, white bold, black outline",
+  "no crossfades, hard cuts only, texture doorway not used",
+  "last word is the payoff, 0.6s moving hold, no CTA",
+  "flat 2D character card, front-on face, stick limbs, one accessory (bowler)",
+  "one key light per scene, violet/blue night shadows, no pure black"
+ ]
+}
