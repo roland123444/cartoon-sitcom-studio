@@ -1,0 +1,342 @@
+{
+  "title": "The Bank That Came By Mail",
+  "duration_s": 54.92,
+  "fps": 24,
+  "total_frames": 1318,
+  "parts": [
+    {
+      "part": 1,
+      "file": "mrquad_test_v1_part01.mp4",
+      "frames": [
+        0,
+        65
+      ],
+      "n_frames": 66,
+      "t_s": [
+        0.0,
+        2.75
+      ],
+      "shots": [
+        1
+      ]
+    },
+    {
+      "part": 2,
+      "file": "mrquad_test_v1_part02.mp4",
+      "frames": [
+        66,
+        131
+      ],
+      "n_frames": 66,
+      "t_s": [
+        2.75,
+        5.5
+      ],
+      "shots": [
+        1,
+        2
+      ]
+    },
+    {
+      "part": 3,
+      "file": "mrquad_test_v1_part03.mp4",
+      "frames": [
+        132,
+        197
+      ],
+      "n_frames": 66,
+      "t_s": [
+        5.5,
+        8.25
+      ],
+      "shots": [
+        2,
+        3
+      ]
+    },
+    {
+      "part": 4,
+      "file": "mrquad_test_v1_part04.mp4",
+      "frames": [
+        198,
+        263
+      ],
+      "n_frames": 66,
+      "t_s": [
+        8.25,
+        11.0
+      ],
+      "shots": [
+        3
+      ]
+    },
+    {
+      "part": 5,
+      "file": "mrquad_test_v1_part05.mp4",
+      "frames": [
+        264,
+        329
+      ],
+      "n_frames": 66,
+      "t_s": [
+        11.0,
+        13.75
+      ],
+      "shots": [
+        3,
+        4
+      ]
+    },
+    {
+      "part": 6,
+      "file": "mrquad_test_v1_part06.mp4",
+      "frames": [
+        330,
+        395
+      ],
+      "n_frames": 66,
+      "t_s": [
+        13.75,
+        16.5
+      ],
+      "shots": [
+        4,
+        5
+      ]
+    },
+    {
+      "part": 7,
+      "file": "mrquad_test_v1_part07.mp4",
+      "frames": [
+        396,
+        461
+      ],
+      "n_frames": 66,
+      "t_s": [
+        16.5,
+        19.25
+      ],
+      "shots": [
+        5
+      ]
+    },
+    {
+      "part": 8,
+      "file": "mrquad_test_v1_part08.mp4",
+      "frames": [
+        462,
+        527
+      ],
+      "n_frames": 66,
+      "t_s": [
+        19.25,
+        22.0
+      ],
+      "shots": [
+        5,
+        6
+      ]
+    },
+    {
+      "part": 9,
+      "file": "mrquad_test_v1_part09.mp4",
+      "frames": [
+        528,
+        593
+      ],
+      "n_frames": 66,
+      "t_s": [
+        22.0,
+        24.75
+      ],
+      "shots": [
+        6,
+        7
+      ]
+    },
+    {
+      "part": 10,
+      "file": "mrquad_test_v1_part10.mp4",
+      "frames": [
+        594,
+        659
+      ],
+      "n_frames": 66,
+      "t_s": [
+        24.75,
+        27.5
+      ],
+      "shots": [
+        7,
+        8
+      ]
+    },
+    {
+      "part": 11,
+      "file": "mrquad_test_v1_part11.mp4",
+      "frames": [
+        660,
+        725
+      ],
+      "n_frames": 66,
+      "t_s": [
+        27.5,
+        30.25
+      ],
+      "shots": [
+        8
+      ]
+    },
+    {
+      "part": 12,
+      "file": "mrquad_test_v1_part12.mp4",
+      "frames": [
+        726,
+        791
+      ],
+      "n_frames": 66,
+      "t_s": [
+        30.25,
+        33.0
+      ],
+      "shots": [
+        8,
+        9
+      ]
+    },
+    {
+      "part": 13,
+      "file": "mrquad_test_v1_part13.mp4",
+      "frames": [
+        792,
+        857
+      ],
+      "n_frames": 66,
+      "t_s": [
+        33.0,
+        35.75
+      ],
+      "shots": [
+        9,
+        10
+      ]
+    },
+    {
+      "part": 14,
+      "file": "mrquad_test_v1_part14.mp4",
+      "frames": [
+        858,
+        923
+      ],
+      "n_frames": 66,
+      "t_s": [
+        35.75,
+        38.5
+      ],
+      "shots": [
+        10
+      ]
+    },
+    {
+      "part": 15,
+      "file": "mrquad_test_v1_part15.mp4",
+      "frames": [
+        924,
+        989
+      ],
+      "n_frames": 66,
+      "t_s": [
+        38.5,
+        41.25
+      ],
+      "shots": [
+        10,
+        11
+      ]
+    },
+    {
+      "part": 16,
+      "file": "mrquad_test_v1_part16.mp4",
+      "frames": [
+        990,
+        1055
+      ],
+      "n_frames": 66,
+      "t_s": [
+        41.25,
+        44.0
+      ],
+      "shots": [
+        11,
+        12
+      ]
+    },
+    {
+      "part": 17,
+      "file": "mrquad_test_v1_part17.mp4",
+      "frames": [
+        1056,
+        1121
+      ],
+      "n_frames": 66,
+      "t_s": [
+        44.0,
+        46.75
+      ],
+      "shots": [
+        12
+      ]
+    },
+    {
+      "part": 18,
+      "file": "mrquad_test_v1_part18.mp4",
+      "frames": [
+        1122,
+        1187
+      ],
+      "n_frames": 66,
+      "t_s": [
+        46.75,
+        49.5
+      ],
+      "shots": [
+        12,
+        13
+      ]
+    },
+    {
+      "part": 19,
+      "file": "mrquad_test_v1_part19.mp4",
+      "frames": [
+        1188,
+        1252
+      ],
+      "n_frames": 65,
+      "t_s": [
+        49.5,
+        52.21
+      ],
+      "shots": [
+        13,
+        14
+      ]
+    },
+    {
+      "part": 20,
+      "file": "mrquad_test_v1_part20.mp4",
+      "frames": [
+        1253,
+        1317
+      ],
+      "n_frames": 65,
+      "t_s": [
+        52.21,
+        54.92
+      ],
+      "shots": [
+        14
+      ]
+    }
+  ],
+  "note": "Shot-boundary-only split impossible: 14 shots, 20 parts. Boundaries are arithmetic (18x66f + 2x65f). Joins are seamless: every frame is computed from its absolute frame number/time, no state carries across frames."
+}
