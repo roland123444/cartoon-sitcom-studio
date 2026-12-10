@@ -1,0 +1,53 @@
+name: Render MrQuad test v1 — 20 parts
+
+# Renders "The Bank That Came By Mail" (54.92 s, 1080x1920, 24 fps,
+# 1318 frames) in 20 parallel jobs, one part per job — faster than the
+# single-job workflow. Replaces render-mrquad-v1.yml (single job); do NOT
+# run both workflows for the same video.
+# No token / PAT needed — run it from the repo's Actions page while logged
+# in to GitHub. Files rendered here are OUR OWN (render_mrquad_20parts.py,
+# script.json) — no MrQuad kit files, no Face Kit, AssetSmithy, Beluga or
+# SFX files are in this repo path. Parts are VIDEO-ONLY: the music bed is
+# added ONCE by join_mrquad_20parts.py after download, never per part.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg + fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          ffmpeg -version | head -1
+          python3 --version
+
+      - name: Install Python deps
+        run: pip install --quiet pillow numpy
+
+      - name: Render part ${{ matrix.part }} of 20
+        run: |
+          cd mrquad-test-v1-20parts
+          PART=$(printf "%02d" ${{ matrix.part }})
+          python3 render_mrquad_20parts.py --script script.json \
+            --part ${{ matrix.part }} --out mrquad_test_v1_part${PART}.mp4
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames \
+            -of default=noprint_wrappers=1 mrquad_test_v1_part${PART}.mp4
+
+      - name: Upload part ${{ matrix.part }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: mrquad-test-v1-part${{ matrix.part }}
+          path: mrquad-test-v1-20parts/mrquad_test_v1_part*.mp4
+          retention-days: 30
