@@ -1,0 +1,134 @@
+name: Render Submarine Own-Cast — 20 parts MP4 public v1
+# Silent 1534-frame, 24 fps cartoon short in 20 MP4 parts (CRF 14); PNGs are
+# deleted on the runner. Our own cast, sets, staging, face painter and
+# movement; CC0 Poly Haven assets are fetched on the runner by
+# fetch_assets.py and never stored in the repo. Soundtrack and captions are
+# joined locally after download. No token/PAT needed. Concurrency on public
+# runners is GitHub's call -- 20 jobs are queued, not promised simultaneous.
+
+on:
+  workflow_dispatch:
+    inputs:
+      width:   {description: Width, default: "1080"}
+      height:  {description: Height, default: "1920"}
+      samples: {description: Cycles samples, default: "4"}
+      crf:     {description: "Part MP4 x264 CRF (14 = near-transparent master)", default: "14"}
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120   # hang cap
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Unzip package
+        run: |
+          unzip -q submarine-own-cast-public-v1.zip
+          ls submarine-own-cast
+      - name: Licence preflight (fail closed)
+        run: |
+          # No soundtrack files, blends or caches may be in a public package.
+          if find submarine-own-cast -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.ogg' \
+               -o -iname '*.blend' -o -iname '*.pdf' -o -iname '*.pyc' \) | grep .; then exit 1; fi
+          # Fail closed on any third-party movement / licence-blocked reference.
+          DENY='private_''movement|rig_''common|toon''rig|flat''shade|MR''QUAD|rick-''match|world''\.md|EXPR_''K|ink_hull_''dup|Br''ad'
+          if grep -rnE "$DENY" submarine-own-cast --include='*.py'; then
+            echo 'BLOCKED: denied reference in package'; exit 1; fi
+          test -f submarine-own-cast/own_cast_submarine/own_movement.py
+      - name: System libraries + ffmpeg + face-painter deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 ffmpeg
+          python3 -m pip install --quiet pillow
+          ffmpeg -version | head -1
+      - name: Cache Blender + CC0 assets
+        uses: actions/cache@v4
+        with:
+          path: |
+            blender-5.3.0-linux-x64
+            submarine-own-cast/assets
+          key: blender530-polyhaven-submarine-public-v1
+      - name: Install Blender 5.3.0 (official)
+        run: |
+          if [ ! -x blender-5.3.0-linux-x64/blender ]; then
+            curl -fLO https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+            tar -xf blender-5.3.0-linux-x64.tar.xz
+          fi
+          ./blender-5.3.0-linux-x64/blender --version | head -1
+      - name: Fetch CC0 Poly Haven assets
+        run: python3 submarine-own-cast/fetch_assets.py
+      - name: Render part ${{ matrix.part }} of 20
+        run: |
+          RANGE=$(python3 -c "
+          p=${{ matrix.part }}; n=1534; base=n//20; extra=n%20
+          start=sum(base+(1 if i<=extra else 0) for i in range(1,p))
+          count=base+(1 if p<=extra else 0)
+          print(f'{start}-{start+count-1}')")
+          START=${RANGE%-*}; END=${RANGE#*-}; EXPECT=$((END-START+1))
+          PARTFILE=$(printf 'part%02d.mp4' ${{ matrix.part }})
+          echo "RANGE=$RANGE"     >> "$GITHUB_ENV"
+          echo "START=$START"     >> "$GITHUB_ENV"
+          echo "END=$END"         >> "$GITHUB_ENV"
+          echo "EXPECT=$EXPECT"   >> "$GITHUB_ENV"
+          echo "PARTFILE=$PARTFILE" >> "$GITHUB_ENV"
+          export OWN_PYTHON="$(which python3)"
+          export SUB_ASSETS="$PWD/submarine-own-cast/assets"
+          echo "Part ${{ matrix.part }} frames $RANGE expect $EXPECT -> $PARTFILE"
+          ./blender-5.3.0-linux-x64/blender -b --factory-startup --python-exit-code 1 \
+            --python submarine-own-cast/own_cast_submarine/render_own_submarine.py -- \
+            --frames "$RANGE" --out submarine-own-cast/frames \
+            --width "${{ inputs.width }}" --height "${{ inputs.height }}" \
+            --samples "${{ inputs.samples }}" 2>&1 | tee render.log
+          grep -E "SHADOW_CHECK|PLANT_CHECK|CONTACT" render.log || true
+          GOT=$(ls submarine-own-cast/frames/*.png | wc -l)
+          echo "frames $GOT / $EXPECT"
+          test "$GOT" -eq "$EXPECT"
+          # every expected frame present by name, not just the right count
+          for f in $(seq $START $END); do
+            test -f "$(printf 'submarine-own-cast/frames/f%04d.png' $f)"
+          done
+      - name: Encode part MP4 (CRF ${{ inputs.crf }}, exact frames) + drop PNGs
+        run: |
+          ffmpeg -v error -y -start_number "$START" -framerate 24 \
+            -i submarine-own-cast/frames/f%04d.png -frames:v "$EXPECT" -an \
+            -c:v libx264 -crf "${{ inputs.crf }}" -preset medium \
+            -pix_fmt yuv420p -r 24 "submarine-own-cast/$PARTFILE"
+          # frame-accurate gate: actually decode and count, never trust headers
+          READ=$(ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=nb_read_frames -of csv=p=0 \
+            "submarine-own-cast/$PARTFILE")
+          echo "encoded frames $READ / $EXPECT"
+          test "$READ" -eq "$EXPECT"
+          ffprobe -v error -select_streams v:0 \
+            -show_entries stream=codec_name,width,height,r_frame_rate \
+            -show_entries format=duration,size \
+            -of default=nw=1 "submarine-own-cast/$PARTFILE" | tee probe.txt
+          grep -q "width=${{ inputs.width }}"   probe.txt
+          grep -q "height=${{ inputs.height }}" probe.txt
+          grep -q "r_frame_rate=24/1"           probe.txt
+          {
+            echo "part=${{ matrix.part }}"
+            echo "frames=$RANGE"
+            echo "expect=$EXPECT"
+            echo "read=$READ"
+            echo "crf=${{ inputs.crf }}"
+            cat probe.txt
+            (cd submarine-own-cast && sha256sum "$PARTFILE")
+          } > "submarine-own-cast/${PARTFILE%.mp4}.txt"
+          ls -lh "submarine-own-cast/$PARTFILE"
+          # PNGs never leave the runner
+          rm -rf submarine-own-cast/frames
+      - uses: actions/upload-artifact@v4
+        with:
+          name: submarine-own-public-mp4-v1-part${{ matrix.part }}
+          path: |
+            submarine-own-cast/part*.mp4
+            submarine-own-cast/part*.txt
+          if-no-files-found: error
+          compression-level: 0   # MP4 is already compressed
+          retention-days: 7
