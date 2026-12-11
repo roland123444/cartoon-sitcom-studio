@@ -1,0 +1,103 @@
+name: Benchmark EP001 - 4 shots + samples sweep v1
+# Mandatory small benchmark before any full render (RENDER_PLAN_EP001.md):
+# 24 frames each, final 1280x720, silent, our own code only, no audio.
+#   A exterior   200-223    (S002, tracking, extras)
+#   D wide       2000-2023  (S012 WS master, arched window)
+#   D MCU        2900-2923  (S018 MCU dialogue) at 2 / 4 / 8 samples
+#   F printer    9700-9723  (S061 MS printer)
+# Read render_seconds and animation/report_*.json (s_per_frame, build inside
+# the job total) to pick the lowest passing samples and re-estimate the
+# 40-part run. Nothing here is a finish-time promise.
+
+on:
+  workflow_dispatch:
+    inputs:
+      resx: {description: "Width (720p = 1280)", default: "1280"}
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: A-exterior, frames: "200-223",   samples: "2"}
+          - {name: D-wide,     frames: "2000-2023", samples: "2"}
+          - {name: D-MCU-2spp, frames: "2900-2923", samples: "2"}
+          - {name: D-MCU-4spp, frames: "2900-2923", samples: "4"}
+          - {name: D-MCU-8spp, frames: "2900-2923", samples: "8"}
+          - {name: F-printer,  frames: "9700-9723", samples: "2"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Unzip package (if shipped as zip)
+        run: |
+          if [ ! -d ep001 ] && [ -f ep001-sitcom-v1.zip ]; then unzip -q ep001-sitcom-v1.zip; fi
+          test -f ep001/animation/render_ep001.py && ls ep001
+      - name: Licence preflight (fail closed, before anything renders)
+        run: python3 ep001/package_preflight.py ep001
+      - name: System libraries + ffmpeg + face-painter deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 ffmpeg
+          python3 -m pip install --quiet pillow
+          ffmpeg -version | head -1
+      - name: Cache Blender 5.3.0
+        uses: actions/cache@v4
+        with:
+          path: blender-5.3.0-linux-x64
+          key: blender530-ep001-v1
+      - name: Install Blender 5.3.0 (pinned, official)
+        run: |
+          if [ ! -x blender-5.3.0-linux-x64/blender ]; then
+            curl -fLO https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+            tar -xf blender-5.3.0-linux-x64.tar.xz
+          fi
+          ./blender-5.3.0-linux-x64/blender --version | head -1
+      - name: Benchmark ${{ matrix.name }} (${{ matrix.frames }}, ${{ matrix.samples }} spp)
+        env:
+          RESX: ${{ inputs.resx }}
+          SAMPLES: ${{ matrix.samples }}
+          CRF: "14"
+        run: |
+          START=${{ matrix.frames }} ; START=${START%-*}
+          END=${{ matrix.frames }} ; END=${END#*-}
+          EXPECT=$((END-START+1)); OUTFILE="bench-${{ matrix.name }}.mp4"
+          for v in START END EXPECT OUTFILE RESX SAMPLES CRF; do echo "$v=${!v}" >> "$GITHUB_ENV"; done
+          T0=$(date +%s)
+          EP_BLENDER="$PWD/blender-5.3.0-linux-x64/blender" EP_FRAMES="${{ matrix.frames }}" \
+          EP_OUT="$PWD/ep001/frames" EP_RESX="$RESX" EP_SAMPLES="$SAMPLES" \
+          EP_TAG="bench-${{ matrix.name }}" python3 ep001/animation/render_ep001.py 2>&1 | tee render.log
+          echo "RENDER_S=$(( $(date +%s) - T0 ))" >> "$GITHUB_ENV"
+          test "$(ls ep001/frames/*.png | wc -l)" -eq "$EXPECT"
+      - name: Encode benchmark MP4 + drop PNGs
+        run: |
+          ffmpeg -v error -y -start_number "$START" -framerate 24 \
+            -i ep001/frames/f%05d.png -frames:v "$EXPECT" -an \
+            -c:v libx264 -crf "$CRF" -preset medium -pix_fmt yuv420p -r 24 "ep001/$OUTFILE"
+          READ=$(ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=nb_read_frames -of csv=p=0 "ep001/$OUTFILE")
+          echo "encoded frames $READ / $EXPECT"; test "$READ" -eq "$EXPECT"
+          ffprobe -v error -select_streams v:0 \
+            -show_entries stream=codec_name,width,height,r_frame_rate \
+            -show_entries format=duration,size -of default=nw=1 "ep001/$OUTFILE" | tee probe.txt
+          grep -q "r_frame_rate=24/1" probe.txt
+          { echo "frames=$START-$END"; echo "expect=$EXPECT read=$READ crf=$CRF samples=$SAMPLES resx=$RESX";
+            echo "render_seconds=$RENDER_S"; cat probe.txt;
+            (cd ep001 && sha256sum "$OUTFILE"); } > "ep001/${OUTFILE%.mp4}.txt"
+          cp ep001/frames/report_*.json ep001/ 2>/dev/null || true  # ABC_EF report lives in EP_OUT
+          rm -rf ep001/frames   # PNGs never leave the runner
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep001-benchmark-v1-${{ matrix.name }}
+          path: |
+            ep001/bench-*.mp4
+            ep001/bench-*.txt
+            ep001/animation/report_*.json
+            ep001/report_*.json
+            render.log
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

@@ -1,0 +1,111 @@
+name: Render EP001 - 40 parts silent MP4 v1
+# EP001 silent picture only: 11,111 frames, 1280x720, 24 fps, 40 parts
+# (boundaries read from ep001/timing_locked_ep001_v1.json, never recomputed).
+# Our own code/cast/worlds + lip-sync timing JSON. ALL voice audio stays on
+# the production machine and is joined locally; this workflow has no audio
+# input at all. DO NOT RUN before the benchmark workflow and producer
+# preview approval (RENDER_PLAN_EP001.md). Samples default 2 is the proof
+# setting, NOT an approved final. 20 public jobs run at once, rest queue;
+# fail-fast is off so one part can be retried without restarting 40.
+
+on:
+  workflow_dispatch:
+    inputs:
+      resx:    {description: "Width (720p = 1280)", default: "1280"}
+      samples: {description: "Cycles samples (set from benchmark)", default: "2"}
+      crf:     {description: "Part MP4 x264 CRF", default: "14"}
+      parts:   {description: "Part numbers, comma list (retry subset)", default: "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: echo "matrix=[${{ inputs.parts }}]" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Unzip package (if shipped as zip)
+        run: |
+          if [ ! -d ep001 ] && [ -f ep001-sitcom-v1.zip ]; then unzip -q ep001-sitcom-v1.zip; fi
+          test -f ep001/animation/render_ep001.py && ls ep001
+      - name: Licence preflight (fail closed, before anything renders)
+        run: python3 ep001/package_preflight.py ep001
+      - name: System libraries + ffmpeg + face-painter deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 ffmpeg
+          python3 -m pip install --quiet pillow
+          ffmpeg -version | head -1
+      - name: Cache Blender 5.3.0
+        uses: actions/cache@v4
+        with:
+          path: blender-5.3.0-linux-x64
+          key: blender530-ep001-v1
+      - name: Install Blender 5.3.0 (pinned, official)
+        run: |
+          if [ ! -x blender-5.3.0-linux-x64/blender ]; then
+            curl -fLO https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+            tar -xf blender-5.3.0-linux-x64.tar.xz
+          fi
+          ./blender-5.3.0-linux-x64/blender --version | head -1
+      - name: Render part ${{ matrix.part }} of 40
+        env:
+          RESX: ${{ inputs.resx }}
+          SAMPLES: ${{ inputs.samples }}
+          CRF: ${{ inputs.crf }}
+        run: |
+          read START END EXPECT <<<$(python3 -c "
+          import json; d=json.load(open('ep001/timing_locked_ep001_v1.json'))
+          p=[x for x in d['summary']['render_parts'] if x['part']=='P%02d' % ${{ matrix.part }}][0]
+          print(p['frame_start'], p['frame_end'], p['frames'])")
+          OUTFILE=$(printf 'part%02d.mp4' ${{ matrix.part }})
+          for v in START END EXPECT OUTFILE RESX SAMPLES CRF; do echo "$v=${!v}" >> "$GITHUB_ENV"; done
+          echo "Part ${{ matrix.part }} frames $START-$END expect $EXPECT"
+          T0=$(date +%s)
+          EP_BLENDER="$PWD/blender-5.3.0-linux-x64/blender" EP_FRAMES="$START-$END" \
+          EP_OUT="$PWD/ep001/frames" EP_RESX="$RESX" EP_SAMPLES="$SAMPLES" \
+          EP_TAG="part${{ matrix.part }}" python3 ep001/animation/render_ep001.py 2>&1 | tee render.log
+          echo "RENDER_S=$(( $(date +%s) - T0 ))" >> "$GITHUB_ENV"
+          test "$(ls ep001/frames/*.png | wc -l)" -eq "$EXPECT"
+          for f in $(seq $START $END); do test -f "$(printf 'ep001/frames/f%05d.png' $f)"; done
+      - name: Encode silent part MP4 (CRF ${{ inputs.crf }}, exact frames) + drop PNGs
+        run: |
+          ffmpeg -v error -y -start_number "$START" -framerate 24 \
+            -i ep001/frames/f%05d.png -frames:v "$EXPECT" -an \
+            -c:v libx264 -crf "$CRF" -preset medium -pix_fmt yuv420p -r 24 "ep001/$OUTFILE"
+          READ=$(ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=nb_read_frames -of csv=p=0 "ep001/$OUTFILE")
+          echo "encoded frames $READ / $EXPECT"; test "$READ" -eq "$EXPECT"
+          ffprobe -v error -select_streams v:0 \
+            -show_entries stream=codec_name,width,height,r_frame_rate \
+            -show_entries format=duration,size -of default=nw=1 "ep001/$OUTFILE" | tee probe.txt
+          grep -q "r_frame_rate=24/1" probe.txt
+          { echo "frames=$START-$END"; echo "expect=$EXPECT read=$READ crf=$CRF samples=$SAMPLES resx=$RESX";
+            echo "render_seconds=$RENDER_S"; cat probe.txt;
+            (cd ep001 && sha256sum "$OUTFILE"); } > "ep001/${OUTFILE%.mp4}.txt"
+          cp ep001/frames/report_*.json ep001/ 2>/dev/null || true  # ABC_EF report lives in EP_OUT
+          rm -rf ep001/frames   # PNGs never leave the runner
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep001-silent-mp4-v1-part${{ matrix.part }}
+          path: |
+            ep001/part*.mp4
+            ep001/part*.txt
+            ep001/animation/report_*.json
+            ep001/report_*.json
+            render.log
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
