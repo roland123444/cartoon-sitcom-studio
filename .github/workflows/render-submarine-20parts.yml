@@ -1,0 +1,77 @@
+name: Render Submarine Canoe — 20 parts
+
+# Silent frames only (1534 frames, 24 fps, 63.917 s). Audio + captions are
+# added locally after download; no audio is in this repo. Our own scripts and
+# cast cards only; visual assets are CC0 Poly Haven fetched on the runner.
+# No token / PAT needed — run from the Actions page while logged in.
+
+on:
+  workflow_dispatch:
+    inputs:
+      width:
+        description: Width
+        default: "1080"
+      height:
+        description: Height
+        default: "1920"
+      samples:
+        description: Cycles samples
+        default: "4"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: System libraries for headless Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6
+
+      - name: Cache Blender + CC0 assets
+        uses: actions/cache@v4
+        with:
+          path: |
+            blender-5.3.0-linux-x64
+            submarine-render/assets
+          key: blender530-polyhaven-submarine-v1
+
+      - name: Install Blender 5.3.0 (official)
+        run: |
+          if [ ! -x blender-5.3.0-linux-x64/blender ]; then
+            curl -fLO https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+            tar -xf blender-5.3.0-linux-x64.tar.xz
+          fi
+          ./blender-5.3.0-linux-x64/blender --version | head -1
+
+      - name: Fetch CC0 Poly Haven assets
+        run: python3 submarine-render/fetch_assets.py
+
+      - name: Render part ${{ matrix.part }} of 20
+        run: |
+          RANGE=$(python3 -c "
+          p=${{ matrix.part }}; n=1534; base=n//20; extra=n%20
+          start=sum(base+(1 if i<=extra else 0) for i in range(1,p))
+          count=base+(1 if p<=extra else 0)
+          print(f'{start}-{start+count-1}')")
+          echo "Part ${{ matrix.part }} frames $RANGE"
+          ./blender-5.3.0-linux-x64/blender -b --python-exit-code 1 \
+            --python submarine-render/render_submarine.py -- \
+            --frames "$RANGE" --out submarine-render/frames \
+            --width "${{ inputs.width }}" --height "${{ inputs.height }}" \
+            --samples "${{ inputs.samples }}"
+          ls submarine-render/frames/*.png | wc -l
+
+      - name: Upload part ${{ matrix.part }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: submarine-part${{ matrix.part }}
+          path: submarine-render/frames/*.png
+          retention-days: 30
