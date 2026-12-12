@@ -1,0 +1,75 @@
+name: Render EP002 - walkfix v5 affected parts silent MP4
+# EP002 silent picture only, 1280x720, 24 fps, 40 parts. Our own
+# code/cast/plates + timing/lip-sync JSON. NO voice audio in the package
+# (all voice audio stays on the production machine; audio is
+# mixed and joined locally). PIL composite - no Blender on the runner.
+# Walkfix v5: producer approved fixed walk 2026-12-11. Default = only
+# 11 changed parts of the original 40 (296 frames/part); join locally.
+# 20 public jobs run at once, the rest queue; fail-fast off for retries.
+
+on:
+  workflow_dispatch:
+    inputs:
+      crf:   {description: "Part MP4 x264 CRF", default: "14"}
+      parts: {description: "Part numbers, comma list (retry subset)", default: "8,9,10,11,13,14,16,17,25,26,34"}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: echo "matrix=[${{ inputs.parts }}]" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Unzip package (if shipped as zip)
+        run: |
+          unzip -q -o ep002-sitcom-v5-walkfix.zip
+          test -f ep002/animation_v3/render_ep002.py && ls ep002
+      - name: Gate preflight (fail closed, before anything renders)
+        run: |
+          python3 - <<'EOF'
+          import json, glob, sys
+          s = json.load(open('ep002/PACKAGE_STATUS.json'))
+          audio = [p for p in glob.glob('ep002/**/*', recursive=True)
+                   if p.lower().endswith(('.wav','.mp3','.flac','.ogg'))]
+          if audio: sys.exit(f'audio must never ship: {audio}')
+          if s['status'] != 'FINAL': sys.exit(f"not final: {s}")
+          print('gates ok', s)
+          EOF
+      - name: Dependencies (free only)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python3 -m pip install --quiet pillow
+      - name: Presence + hands check
+        env: {EP002_TIMING: ep002/animation_v3/timing_ep002_v3.json}
+        run: python3 ep002/animation_v3/render_ep002.py --check
+      - name: Render part ${{ matrix.part }} of 40
+        env: {EP002_TIMING: ep002/animation_v3/timing_ep002_v3.json}
+        run: |
+          python3 ep002/animation_v3/render_ep002.py --final \
+            --part ${{ matrix.part }} --parts 40 --out frames
+          ls frames | head -1; ls frames | wc -l
+      - name: Encode silent part MP4
+        run: |
+          FIRST=$(ls frames | head -1 | sed 's/f0*//;s/.png//')
+          ffmpeg -y -loglevel error -framerate 24 -start_number "$FIRST" \
+            -i frames/f%05d.png -c:v libx264 -crf ${{ inputs.crf }} \
+            -pix_fmt yuv420p ep002_v5walkfix_part$(printf %02d ${{ matrix.part }}).mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 ep002_v5walkfix_part*.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep002-v5walkfix-part-${{ matrix.part }}
+          path: ep002_v5walkfix_part*.mp4
+          retention-days: 7
